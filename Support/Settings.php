@@ -42,10 +42,10 @@ class Settings implements Setting
 
         if ($setting->isTranslatable) {
             if ($setting->hasTranslation($locale)) {
-                return trim($setting->translate($locale)->value) === '' ? $defaultFromConfig : $setting->translate($locale)->value;
+                return trim((string) $setting->translate($locale)->value) === '' ? $defaultFromConfig : $setting->translate($locale)->value;
             }
         } else {
-            return trim($setting->plainValue) === '' ? $defaultFromConfig : $setting->plainValue;
+            return trim((string) $setting->plainValue) === '' ? $defaultFromConfig : $setting->plainValue;
         }
 
         return $defaultFromConfig;
