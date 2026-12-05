@@ -14,7 +14,7 @@ class MakeSettingValueNullable extends Migration
     public function up()
     {
         Schema::table('setting__setting_translations', function (Blueprint $table) {
-            $table->string('value')->nullable()->change();
+            $table->text('value')->nullable()->change();
         });
     }
 

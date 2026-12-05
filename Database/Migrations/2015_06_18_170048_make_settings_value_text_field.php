@@ -12,10 +12,10 @@ class MakeSettingsValueTextField extends Migration
     public function up()
     {
         Schema::table('setting__settings', function (Blueprint $table) {
-            $table->text('plainValue')->string('plainValue')->change();
+            $table->text('plainValue')->nullable()->change();
         });
         Schema::table('setting__setting_translations', function (Blueprint $table) {
-            $table->text('value')->string('value')->change();
+            $table->text('value')->nullable()->change();
         });
     }
 
@@ -26,10 +26,10 @@ class MakeSettingsValueTextField extends Migration
     public function down()
     {
         Schema::table('setting__settings', function (Blueprint $table) {
-            $table->string('plainValue')->text('plainValue')->change();
+            $table->string('plainValue')->change();
         });
         Schema::table('setting__setting_translations', function (Blueprint $table) {
-            $table->string('value')->text('value')->change();
+            $table->string('value')->change();
         });
     }
 }
