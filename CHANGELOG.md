@@ -1,6 +1,6 @@
 # Setting Module
 
-## v13.1 (unreleased)
+## v13.1 (2026-12-28)
  * [FEATURE] the admin theme renders the sign-in, registration and password pages when no frontend theme has a `layouts/account` view
  * [BUG] the administration under a locale prefix (`/en/backend/...` when the default locale is hidden in addresses) got the frontend theme and failed with "View not found"
 
