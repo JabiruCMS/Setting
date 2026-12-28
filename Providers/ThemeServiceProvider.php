@@ -62,26 +62,31 @@ class ThemeServiceProvider extends ServiceProvider
     }
 
     /**
-     * Check if the request is for one of the account pages, with or without a locale in front
+     * Check if the request is for one of the account pages
      */
     private function onAccountPages(): bool
     {
-        $request = $this->app['request'];
-        $locales = array_keys((array) config('laravellocalization.supportedLocales', []));
-        $segment = in_array($request->segment(1), $locales, true) ? 2 : 1;
-
-        return $request->segment($segment) === self::ACCOUNT_PAGES_PREFIX;
+        return $this->firstSegmentAfterLocale() === self::ACCOUNT_PAGES_PREFIX;
     }
 
     /**
      * Check if we are in the administration
-     * @return bool
      */
-    private function inAdministration()
+    private function inAdministration(): bool
     {
-        $segment = config('laravellocalization.hideDefaultLocaleInURL', false) ? 1 : 2;
+        return $this->firstSegmentAfterLocale() === $this->app['config']->get('asgard.core.core.admin-prefix');
+    }
 
-        return $this->app['request']->segment($segment) === $this->app['config']->get('asgard.core.core.admin-prefix');
+    /**
+     * The first part of the address, not counting a locale in front of it. The default locale can be
+     * hidden in addresses while the others are shown, so "backend/..." and "en/backend/..." are both the administration.
+     */
+    private function firstSegmentAfterLocale(): ?string
+    {
+        $request = $this->app['request'];
+        $locales = array_keys((array) config('laravellocalization.supportedLocales', []));
+
+        return $request->segment(in_array($request->segment(1), $locales, true) ? 2 : 1);
     }
 
     /**
