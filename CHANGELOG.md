@@ -1,0 +1,41 @@
+# Setting Module
+
+## v13.1 (unreleased)
+ * [FEATURE] the admin theme renders the sign-in, registration and password pages when no frontend theme has a `layouts/account` view
+
+## v13.0 (2026-12-06)
+ * JabiruCMS 13: Laravel 13 and PHP 8.5
+
+## v3.6.0
+ * [ADDED] New <code>@hasSetting()</code> and <code>@endHasSetting</code> directives
+ * [ADDED] Laravel 5.6 compatibility
+
+## v3.5.3
+ * [ADDED] New setting type media-single
+
+## v3.4.0
+ * [CHANGED] Fix settings with falsey values not getting returned
+ * [CHANGED] Using new <code>remember</code> method in the <code>CacheSettingDecorator</code> class
+
+## v3.1.0
+ * [CHANGED] Checking for null value instead of empty for non translatable settings
+ * [CHANGED] Escaping the output of the @setting blade directive
+
+## v3.0.3
+ * [CHANGED] Make setting value nullable
+
+## v3.0.0
+ * [CHANGED] Fixing active class on settings module list sidebar
+ * [CHANGED] The setting menu item weight has been changed to <code>20</code>.
+
+## v2.5.0
+ * [CHANGED] Using the @push js stacks over the scripts section
+ * [CHANGED] Using the @push css stacks over the styles section
+
+## v2.0.0
+ * [ADDED] Laravel 5.2 compatibility
+ * [ADDED] Add ability to set a plain setting value via <code>Modules\Setting\Support\Settings</code>
+ * [ADDED] new <code>@setting()</code> blade directive
+ * [CHANGED] Using new more flexible way of handle permissions via middleware
+ * [REMOVED] Removing laracasts/flash dependency
+ * [REMOVED] <code>Setting</code> contract has been moved to the Setting module
