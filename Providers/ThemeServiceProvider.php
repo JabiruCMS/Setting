@@ -7,6 +7,11 @@ use Illuminate\Support\ServiceProvider;
 class ThemeServiceProvider extends ServiceProvider
 {
     /**
+     * URL prefix of the User module's sign-in, registration and password pages
+     */
+    private const ACCOUNT_PAGES_PREFIX = 'auth';
+
+    /**
      * Register the service provider.
      * @return void
      */
@@ -32,8 +37,40 @@ class ThemeServiceProvider extends ServiceProvider
         }
 
         $themeName = $this->app['setting.settings']->get('core::template', null, 'Flatly');
+        $this->app['stylist']->activate($themeName, true);
 
-        return $this->app['stylist']->activate($themeName, true);
+        if ($this->adminThemeProvidesAccountPages()) {
+            $this->app['stylist']->activate($this->app['config']->get('asgard.core.core.admin-theme'), true);
+        }
+    }
+
+    /**
+     * The sign-in, registration and password pages are public routes, but they belong to the administration.
+     * A frontend theme (or the application) with its own layouts/account view keeps rendering them, as before.
+     * Only when neither has one, and the admin theme ships it, does the admin theme take those pages over.
+     */
+    private function adminThemeProvidesAccountPages(): bool
+    {
+        if (! $this->onAccountPages() || $this->app['view']->exists('layouts.account')) {
+            return false;
+        }
+
+        $adminTheme = $this->app['config']->get('asgard.core.core.admin-theme');
+
+        return $this->app['stylist']->has($adminTheme)
+            && is_file($this->app['stylist']->get($adminTheme)->getPath() . '/views/layouts/account.blade.php');
+    }
+
+    /**
+     * Check if the request is for one of the account pages, with or without a locale in front
+     */
+    private function onAccountPages(): bool
+    {
+        $request = $this->app['request'];
+        $locales = array_keys((array) config('laravellocalization.supportedLocales', []));
+        $segment = in_array($request->segment(1), $locales, true) ? 2 : 1;
+
+        return $request->segment($segment) === self::ACCOUNT_PAGES_PREFIX;
     }
 
     /**
