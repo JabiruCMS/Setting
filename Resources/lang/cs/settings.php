@@ -11,6 +11,6 @@ return [
         'settings' => 'Nastavení',
         'module settings' => 'Nastavení modulu :module',
     ],
-    'list resource' => 'Zobrazit nastavení',
+    'list resource' => 'Seznam nastavení',
     'edit resource' => 'Upravit nastavení',
 ];
