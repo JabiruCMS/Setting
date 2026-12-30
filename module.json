@@ -6,7 +6,6 @@
         "asgardcms",
         "settings"
     ],
-    "version": "2.5.0",
     "active": 1,
     "priority": 1,
     "providers": [
