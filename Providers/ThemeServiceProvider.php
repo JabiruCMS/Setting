@@ -3,6 +3,7 @@
 namespace Modules\Setting\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Modules\Setting\Support\FrontendTheme;
 
 class ThemeServiceProvider extends ServiceProvider
 {
@@ -30,28 +31,25 @@ class ThemeServiceProvider extends ServiceProvider
             return;
         }
 
-        if ($this->inAdministration()) {
-            $themeName = $this->app['config']->get('asgard.core.core.admin-theme');
+        $adminTheme = $this->app['config']->get('asgard.core.core.admin-theme');
 
-            return $this->app['stylist']->activate($themeName, true);
+        if ($this->inAdministration() || $this->adminThemeRendersAccountPages()) {
+            return $this->app['stylist']->activate($adminTheme, true);
         }
 
-        $themeName = $this->app['setting.settings']->get('core::template', null, 'Flatly');
-        $this->app['stylist']->activate($themeName, true);
-
-        if ($this->adminThemeProvidesAccountPages()) {
-            $this->app['stylist']->activate($this->app['config']->get('asgard.core.core.admin-theme'), true);
-        }
+        // A site without a frontend theme has no public side of its own. The admin theme renders
+        // what is left of it: the landing page and the error pages.
+        $this->app['stylist']->activate(FrontendTheme::name() ?? $adminTheme, true);
     }
 
     /**
-     * The sign-in, registration and password pages are public routes, but they belong to the administration.
-     * A frontend theme (or the application) with its own layouts/account view keeps rendering them, as before.
-     * Only when neither has one, and the admin theme ships it, does the admin theme take those pages over.
+     * The sign-in, registration and password pages are public routes, but they belong to the administration,
+     * so the admin theme renders them, whatever the frontend theme or the application contains. Only an
+     * admin theme without a layouts/account view (AdminLTE) leaves them to the frontend theme.
      */
-    private function adminThemeProvidesAccountPages(): bool
+    private function adminThemeRendersAccountPages(): bool
     {
-        if (! $this->onAccountPages() || $this->app['view']->exists('layouts.account')) {
+        if (! $this->onAccountPages()) {
             return false;
         }
 

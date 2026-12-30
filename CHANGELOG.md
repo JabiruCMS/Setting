@@ -1,5 +1,10 @@
 # Setting Module
 
+## v13.3 (unreleased)
+ * [FEATURE] the sign-in, registration and password pages are always rendered by the administration theme, also when the frontend theme or the application has a `layouts/account` view of its own. Only an admin theme without that view (AdminLTE) leaves them to the frontend theme
+ * [FEATURE] a site can run without a frontend theme. With no theme chosen in the settings, or one that is not installed, the admin theme renders the public side, and the site's address shows the admin theme's `landing` view (or leads to the sign-in page when the theme has none)
+ * [REMOVED] Flatly as the built-in fallback theme; a fresh install no longer selects it
+
 ## v13.2.1 (2026-12-30)
  * Czech label of the permission to list settings
 

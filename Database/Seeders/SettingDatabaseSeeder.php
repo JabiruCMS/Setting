@@ -28,7 +28,6 @@ class SettingDatabaseSeeder extends Seeder
         Model::unguard();
 
         $data = [
-            'core::template' => 'Flatly',
             'core::locales' => ['en'],
         ];
 
